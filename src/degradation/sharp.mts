@@ -208,6 +208,13 @@ async function jpegBuffer(image: string | Buffer, quality: number = 100): Promis
 
 }
 
+async function pngBuffer(image: string | Buffer, compressionLevel: number = 9): Promise<Buffer> {
+
+	const {data, info} = await sharp(buffer(image), {}).png({compressionLevel, force: true}).toBuffer({resolveWithObject: true});
+	return data;
+
+}
+
 async function checkSizes(options: any, clean: string | Buffer, degraded: string | Buffer): Promise<boolean> {
 
 	const multiple = options?.size?.multiple ?? 1;
@@ -234,5 +241,6 @@ export default {
 	jxl,
 	pngBase64,
 	jpegBuffer,
+	pngBuffer,
 	checkSizes,
 }

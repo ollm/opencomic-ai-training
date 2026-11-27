@@ -94,6 +94,9 @@ async function imageFormat(image: string | Buffer, options: any) {
 	if(format === 'jpg')
 		image = await _sharp.jpegBuffer(image);
 
+	if(format === 'png')
+		image = await _sharp.pngBuffer(image);
+
 	return {
 		format: format,
 		data: image,

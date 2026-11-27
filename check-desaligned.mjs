@@ -147,11 +147,11 @@ Arguments:
   --degraded      Degraded folder name (default: degraded)
   --only          Check one filename or image basename (optional)
   --max-shift     Maximum translation to search in pixels (default: 1)
-  --max-samples   Approximate pixel samples per image (default: 20000)
+  --max-samples   Approximate pixel samples per image (default: 200000)
   --min-improvement
-                  Minimum correlation gain over zero-shift to report (default: 0.01)
+                  Minimum correlation gain over zero-shift to report (default: 0.00005)
   --min-correlation
-                  Minimum best-shift correlation to report (default: 0.5)
+                  Minimum best-shift correlation to report (default: 0.05)
   --help          Show this help
 
 The script only reads images and reports possible misalignment; it does not modify them.
@@ -165,9 +165,9 @@ else
 	const cleanFolder = getArg('--clean', 'clean');
 	const degradedFolder = getArg('--degraded', 'degraded');
 	const maxShift = Math.floor(numberArg('--max-shift', 1, 1, 32));
-	const maxSamples = Math.floor(numberArg('--max-samples', 20000, 100));
-	const minImprovement = numberArg('--min-improvement', 0.01, 0, 2);
-	const minCorrelation = numberArg('--min-correlation', 0.5, -1, 1);
+	const maxSamples = Math.floor(numberArg('--max-samples', 200000, 100));
+	const minImprovement = numberArg('--min-improvement', 0.00005, 0, 2);
+	const minCorrelation = numberArg('--min-correlation', 0.05, -1, 1);
 	const datasetsPath = path.resolve(import.meta.dirname, 'datasets');
 	const datasetPath = path.resolve(datasetsPath, dataset);
 

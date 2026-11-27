@@ -2,7 +2,7 @@ seed: 2 # for reproducibility, Keep in mind that the patterns of the Krita brush
 resume: true
 images: 50000 # number of clean images to generate, the total number of final images will be images * degradedImagesPerCleanImage
 degradedImagesPerCleanImage: 1
-format: jpg # final format of the clean and degraded images (png or jpg)
+format: png # final format of the clean and degraded images (png or jpg)
 
 # Base options, this will be base of the image
 base:

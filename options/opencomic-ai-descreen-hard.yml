@@ -2,7 +2,7 @@ seed: 1 # for reproducibility, Keep in mind that the patterns of the Krita brush
 resume: true
 images: 5000 # number of clean images to generate, the total number of final images will be images * degradedImagesPerCleanImage
 degradedImagesPerCleanImage: 10
-format: jpg # final format of the clean and degraded images (png or jpg)
+format: png # final format of the clean and degraded images (png or jpg)
 
 # Base options, this will be base of the image
 base:
@@ -22,11 +22,11 @@ drawings:
 
 degradations:
 
-    -   name: opencomic-ai-descreen-hard
+    -   name: opencomic-ai-descreen-hard-2
         output:
-            clean: datasets/opencomic-ai-descreen-hard/clean
-            degraded: datasets/opencomic-ai-descreen-hard/degraded
-            options:  datasets/opencomic-ai-descreen-hard/options
+            clean: datasets/opencomic-ai-descreen-hard-2/clean
+            degraded: datasets/opencomic-ai-descreen-hard-2/degraded
+            options:  datasets/opencomic-ai-descreen-hard-2/options
         inKrita:
 
             -   file: options/common/random-filters.yml
@@ -92,11 +92,11 @@ degradations:
 
         checkSizes: true # Check that clean and degraded images have the same size (clean == degraded * multiplier)
 
-    -   name: opencomic-ai-descreen-hard-moire # Force moire effect
+    -   name: opencomic-ai-descreen-hard-moire-2 # Force moire effect
         output:
-            clean: datasets/opencomic-ai-descreen-hard-moire/clean
-            degraded: datasets/opencomic-ai-descreen-hard-moire/degraded
-            options:  datasets/opencomic-ai-descreen-hard-moire/options
+            clean: datasets/opencomic-ai-descreen-hard-moire-2/clean
+            degraded: datasets/opencomic-ai-descreen-hard-moire-2/degraded
+            options:  datasets/opencomic-ai-descreen-hard-moire-2/options
         inKrita:
 
             -   file: options/common/random-filters.yml
