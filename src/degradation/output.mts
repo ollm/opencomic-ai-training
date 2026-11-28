@@ -106,6 +106,9 @@ async function imageFormat(image: string | Buffer, options: any) {
 
 async function saveClean(options: any, image: string | Buffer, degradation: any, imageDegradation: number) {
 
+	if(!degradation.output.clean)
+		return;
+
 	const {format, data} = await imageFormat(image, options);
 
 	const imageNumber = options.currentImage!;
@@ -113,8 +116,22 @@ async function saveClean(options: any, image: string | Buffer, degradation: any,
 
 }
 
+async function saveCleanWithKrita(options: any, image: string | Buffer, degradation: any, imageDegradation: number) {
+
+	if(!degradation.output.cleanWithKrita)
+		return;
+
+	const {format, data} = await imageFormat(image, options);
+
+	const imageNumber = options.currentImage!;
+	fs.writeFileSync(p.join(degradation.output.cleanWithKrita, `${pad(imageNumber, 10)}-${pad(imageDegradation, 4)}.${format}`), data);
+
+}
 
 async function saveDegraded(options: any, image: string | Buffer, degradation: any, imageDegradation: number) {
+
+	if(!degradation.output.degraded)
+		return;
 
 	const {format, data} = await imageFormat(image, options);
 
@@ -267,7 +284,7 @@ async function generateHalftoneSizeMask(options: any, image: string | Buffer, de
 				height,
 				channels: 1,
 			},
-		}).negate().png().toBuffer();
+		}).negate().png({compressionLevel: 9}).toBuffer();
 
 		/*
 		for(let area of areas)
@@ -599,6 +616,7 @@ export default {
 	clean,
 	degraded,
 	saveClean,
+	saveCleanWithKrita,
 	saveDegraded,
 	saveOptions,
 	savePanels,

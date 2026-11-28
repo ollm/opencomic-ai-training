@@ -36,6 +36,7 @@ degradations:
     -   name: opencomic-ai-descreen-mask
         output:
             clean: datasets/opencomic-ai-descreen-mask/clean
+            cleanWithKrita: datasets/opencomic-ai-descreen-mask/clean-with-krita
             degraded: datasets/opencomic-ai-descreen-mask/degraded
             halftoneSizeMask: datasets/opencomic-ai-descreen-mask/mask
             options:  datasets/opencomic-ai-descreen-mask/options
@@ -109,6 +110,7 @@ degradations:
     -   name: opencomic-ai-descreen-mask-moire # Force moire effect
         output:
             clean: datasets/opencomic-ai-descreen-mask-moire/clean
+            cleanWithKrita: datasets/opencomic-ai-descreen-mask-moire/clean-with-krita
             degraded: datasets/opencomic-ai-descreen-mask-moire/degraded
             halftoneSizeMask: datasets/opencomic-ai-descreen-mask-moire/mask
             options:  datasets/opencomic-ai-descreen-mask-moire/options

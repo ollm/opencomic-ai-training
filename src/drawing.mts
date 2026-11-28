@@ -439,8 +439,11 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 
 			const _configs: Record<string, any> = {};
 
+			const useCleanWithKrita = degradation.output.cleanWithKrita
+
 			let clean: string | Buffer;
 			let degraded: string | Buffer;
+			let cleanWithKrita: string | Buffer;
 
 			let runAllInKrita = false;
 
@@ -565,11 +568,14 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 				await krita.refreshProjection();
 
 				degraded = degradedCache = await output.degraded(_layers);
+				if(useCleanWithKrita) cleanWithKrita = degraded;
+				
 			}
 			else
 			{
 				clean = cleanCache;
 				degraded = degradedCache;
+				if(useCleanWithKrita) cleanWithKrita = degraded;
 			}
 
 			const addConfig = function(type: string, config: any) {
@@ -617,6 +623,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 
 							if(inNode.both) clean = await sharp.resize(imageOptions, _inNode, clean, false);
 							degraded = await sharp.resize(imageOptions, _inNode, degraded, true);
+							if(useCleanWithKrita) cleanWithKrita = await sharp.resize(imageOptions, _inNode, cleanWithKrita, true);
 							
 							addConfig(inNode.type, _inNode);
 
@@ -626,6 +633,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 
 							if(inNode.both) clean = await sharp.resizeBlur(imageOptions, _inNode, clean, false);
 							degraded = await sharp.resizeBlur(imageOptions, _inNode, degraded, true);
+							if(useCleanWithKrita) cleanWithKrita = await sharp.resizeBlur(imageOptions, _inNode, cleanWithKrita, true);
 
 							addConfig(inNode.type, _inNode);
 
@@ -644,6 +652,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 
 							clean = await sharp.rotate(imageOptions, _inNode, clean);
 							degraded = await sharp.rotate(imageOptions, _inNode, degraded);
+							if(useCleanWithKrita) cleanWithKrita = await sharp.rotate(imageOptions, _inNode, cleanWithKrita);
 
 							addConfig(inNode.type, _inNode);
 
@@ -690,6 +699,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 				{
 					await output.saveClean(imageOptions, clean, degradation, imageDegradation);
 					await output.saveDegraded(imageOptions, degraded, degradation, imageDegradation);
+					await output.saveCleanWithKrita(imageOptions, cleanWithKrita, degradation, imageDegradation);
 					await output.saveOptions(imageOptions, JSON.stringify({
 						layers,
 						_layers,
