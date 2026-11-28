@@ -253,7 +253,10 @@ async function generateHalftoneSizeMask(options: any, image: string | Buffer, de
 			// const layerImage = !gradientLayer ? (await krita.layer({name})).image : await sharp({create: {width, height, channels: 4, background: {r: 0, g: 0, b: 0, alpha: 255}}}).png().toBuffer();
 			const layerImage = (await krita.layer({name, includeMask: gradientLayer})).image;
 
-			const {data} = await sharp(Buffer.from(layerImage, 'base64')).raw().toBuffer({resolveWithObject: true});
+			const {data, info} = await sharp(Buffer.from(layerImage, 'base64')).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject: true});
+
+			if(info.width !== width || info.height !== height || info.channels !== 4)
+				throw new Error(`Invalid image for layer "${name}": expected ${width}x${height} RGBA, got ${info.width}x${info.height} with ${info.channels} channels`);
 
 			// await sharp(Buffer.from(layerImage, 'base64')).toFile(p.join(output.halftoneSizeMask, `${pad(options.currentImage!, 10)}-${pad(imageDegradation, 4)}-${area}-${name}.png`));
 

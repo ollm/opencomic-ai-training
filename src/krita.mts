@@ -409,6 +409,13 @@ async function connect(): Promise<void> {
 		const splitData = string.split(':');
 		const key = splitData[0];
 
+		if(string.startsWith('error:layer_image:') && promises.layer_image)
+		{
+			promises.layer_image.reject(new Error(string.slice('error:layer_image:'.length)));
+			delete promises.layer_image;
+			return;
+		}
+
 		if(promises[key])
 		{
 			let data: string | object = '';

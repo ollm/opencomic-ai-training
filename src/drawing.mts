@@ -568,15 +568,15 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 				await krita.refreshProjection();
 
 				degraded = degradedCache = await output.degraded(_layers);
-				if(useCleanWithKrita) cleanWithKrita = degraded;
 				
 			}
 			else
 			{
 				clean = cleanCache;
 				degraded = degradedCache;
-				if(useCleanWithKrita) cleanWithKrita = degraded;
 			}
+
+			cleanWithKrita = degraded;
 
 			const addConfig = function(type: string, config: any) {
 
@@ -587,7 +587,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 
 			};
 
-			const promise = new Promise<void>(async function(resolve) {
+			const promise = (async function() {
 
 				const degradationInNode: object[] = [];
 				const degradation_InNode: any[] = [];
@@ -738,9 +738,7 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 				imageDegradationDone++;
 				setProgress(Math.round(imageDegradationDone / degradationsNum));
 
-				resolve();
-
-			});
+			})();
 
 			if(degradation.inNodePromiseAll)
 				promises.push(promise);
