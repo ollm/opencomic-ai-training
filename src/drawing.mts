@@ -622,8 +622,8 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 						case 'resize':
 
 							if(inNode.both) clean = await sharp.resize(imageOptions, _inNode, clean, false);
+							if(useCleanWithKrita) cleanWithKrita = await sharp.resize(imageOptions, _inNode, cleanWithKrita, false);
 							degraded = await sharp.resize(imageOptions, _inNode, degraded, true);
-							if(useCleanWithKrita) cleanWithKrita = await sharp.resize(imageOptions, _inNode, cleanWithKrita, true);
 							
 							addConfig(inNode.type, _inNode);
 
@@ -632,8 +632,8 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 						case 'resize-blur':
 
 							if(inNode.both) clean = await sharp.resizeBlur(imageOptions, _inNode, clean, false);
+							if(useCleanWithKrita) cleanWithKrita = await sharp.resizeBlur(imageOptions, _inNode, cleanWithKrita, false);
 							degraded = await sharp.resizeBlur(imageOptions, _inNode, degraded, true);
-							if(useCleanWithKrita) cleanWithKrita = await sharp.resizeBlur(imageOptions, _inNode, cleanWithKrita, true);
 
 							addConfig(inNode.type, _inNode);
 
@@ -651,8 +651,8 @@ async function processDegradations(layers: Layers, areas: Area[], setProgress: (
 						case 'rotate':
 
 							clean = await sharp.rotate(imageOptions, _inNode, clean);
-							degraded = await sharp.rotate(imageOptions, _inNode, degraded);
 							if(useCleanWithKrita) cleanWithKrita = await sharp.rotate(imageOptions, _inNode, cleanWithKrita);
+							degraded = await sharp.rotate(imageOptions, _inNode, degraded);
 
 							addConfig(inNode.type, _inNode);
 
