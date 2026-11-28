@@ -231,7 +231,7 @@ function getMaskCores(mask: Buffer, width: number, height: number): {tones: numb
 	return {tones, pixels: corePixels};
 }
 
-function fillEnclosedMaskHoles(mask: Buffer, objectLabels: Int32Array, objectTones: number[], width: number, height: number): Buffer
+function fillEnclosedMaskHoles(mask: Buffer, objectLabels: Int32Array, objectTones: number[], width: number, height: number, maximumHoleSize: number): Buffer
 {
 	const closedMask = Buffer.from(mask);
 	const visited = Buffer.alloc(mask.length);
@@ -285,7 +285,7 @@ function fillEnclosedMaskHoles(mask: Buffer, objectLabels: Int32Array, objectTon
 			}
 		}
 
-		if(touchesImageEdge)
+		if(touchesImageEdge || componentEnd > maximumHoleSize)
 		{
 			for(let componentIndex = 0; componentIndex < componentEnd; componentIndex++)
 				inComponent[componentQueue[componentIndex]] = 0;
@@ -553,9 +553,9 @@ function expandMask(mask: Buffer, diff: Buffer, width: number, height: number, d
 
 	const assignedObjects = objectLabels;
 
-	let processedMask = fillEnclosedMaskHoles(expandedMask, assignedObjects, objectTones, width, height);
+	let processedMask = fillEnclosedMaskHoles(expandedMask, assignedObjects, objectTones, width, height, maximumHoleSize);
 	processedMask = removeSmallMaskObjects(processedMask, assignedObjects, minimumMaskObjectSize, width, height);
-	processedMask = fillEnclosedMaskHoles(processedMask, assignedObjects, objectTones, width, height);
+	processedMask = fillEnclosedMaskHoles(processedMask, assignedObjects, objectTones, width, height, maximumHoleSize);
 
 	return processedMask;
 }
@@ -568,12 +568,27 @@ const diffThresholdArg = getArg('--diff-threshold');
 const diffThreshold = diffThresholdArg === null ? 1 : Number(diffThresholdArg);
 const disableMaskExpansion = process.argv.includes('--no-mask-expansion');
 const diffBlurSigma = 2;
-const minimumMaskObjectSize = 9;
+const minimumMaskObjectSizeArg = getArg('--minimum-mask-object-size');
+const minimumMaskObjectSize = minimumMaskObjectSizeArg === null ? 9 : Number(minimumMaskObjectSizeArg);
+const maximumHoleSizeArg = getArg('--maximum-hole-size');
+const maximumHoleSize = maximumHoleSizeArg === null ? 50 : Number(maximumHoleSizeArg);
 const minimumEmptyMaskDiffRatio = 0.1;
 
 if(!Number.isInteger(diffThreshold) || diffThreshold < 1 || diffThreshold > 255)
 {
 	console.error('--diff-threshold must be an integer between 1 and 255.');
+	process.exit(1);
+}
+
+if(!Number.isInteger(minimumMaskObjectSize) || minimumMaskObjectSize < 1)
+{
+	console.error('--minimum-mask-object-size must be a positive integer.');
+	process.exit(1);
+}
+
+if(!Number.isInteger(maximumHoleSize) || maximumHoleSize < 1)
+{
+	console.error('--maximum-hole-size must be a positive integer.');
 	process.exit(1);
 }
 
@@ -592,6 +607,8 @@ if(!dataset || !fs.existsSync(inputClean) || !fs.existsSync(inputCleanWithKrita)
 	  --start: Index of the first file to process (default: 0).
 	  --max: Maximum number of files to process from the starting index (default: all).
 	  --diff-threshold: Minimum smoothed absolute clean/degraded grayscale difference (default: 20; range: 1-255).
+	  --minimum-mask-object-size: Minimum number of connected mask pixels to keep (default: 9).
+	  --maximum-hole-size: Maximum number of enclosed white pixels to fill (default: 50).
 	  --no-mask-expansion: Use the original mask without expanding it (default: expansion enabled).
 	`);
 
