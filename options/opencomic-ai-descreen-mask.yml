@@ -43,7 +43,8 @@ degradations:
             halftoneMaxSize: 19.99
         inKrita:
 
-            -   file: options/common/random-filters.yml
+            # This produce errors in descreen-mask
+            # -   file: options/common/random-filters.yml
 
             -   type: halftone
                 prob: 1.0
@@ -117,7 +118,8 @@ degradations:
             halftoneMaxSize: 19.99
         inKrita:
 
-            -   file: options/common/random-filters.yml
+            # This produce errors in descreen-mask
+            # -   file: options/common/random-filters.yml
 
             -   type: halftone
                 prob: 1.0

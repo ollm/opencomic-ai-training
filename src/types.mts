@@ -86,6 +86,7 @@ export interface Options {
 		type: Degradation;
 		output: {
 			clean: string;
+			cleanWithKrita: string;
 			degraded: string;
 			options: string;
 			halftoneSizeMask: string;

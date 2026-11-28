@@ -99,6 +99,9 @@ function load(file: string) {
 		degradation.output.clean = resolve(degradation.output.clean);
 		if(!fs.existsSync(degradation.output.clean)) fs.mkdirSync(degradation.output.clean, {recursive: true});
 
+		degradation.output.cleanWithKrita = resolve(degradation.output.cleanWithKrita);
+		if(!fs.existsSync(degradation.output.cleanWithKrita)) fs.mkdirSync(degradation.output.cleanWithKrita, {recursive: true});
+
 		degradation.output.degraded = resolve(degradation.output.degraded);
 		if(!fs.existsSync(degradation.output.degraded)) fs.mkdirSync(degradation.output.degraded, {recursive: true});
 
