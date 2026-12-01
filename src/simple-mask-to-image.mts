@@ -639,17 +639,26 @@ if(!fs.existsSync(outputClean))
 if(!fs.existsSync(outputDegraded))
 	fs.mkdirSync(outputDegraded, {recursive: true});
 
+const files = fs.readdirSync(inputCleanWithKrita).sort();
+
 if(start === 0)
 {
-	const existsFiles = fs.readdirSync(outputClean);
+	const existsFiles = new Set(fs.readdirSync(outputClean));
+	let highestExistingIndex = -1;
 
-	if(existsFiles.length > 0)
-		start = Math.max(0, existsFiles.length - 10);
+	for(let i = 0; i < files.length; i++)
+	{
+		const filename = `${p.basename(files[i], p.extname(files[i]))}.png`;
+
+		if(existsFiles.has(filename))
+			highestExistingIndex = i;
+	}
+
+	if(highestExistingIndex >= 0)
+		start = Math.max(0, highestExistingIndex - 10);
 
 	console.log(`Starting from index: ${start}`);
 }
-
-const files = fs.readdirSync(inputCleanWithKrita).sort();
 
 // Start Progress Bar
 progressBar.start(files.length, 0);
